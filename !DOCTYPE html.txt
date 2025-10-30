@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ขอโทษนะ</title>
+  <style>
+    body {
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh; margin: 0; background-color: #f2f2f2;
+      font-family: sans-serif; text-align: center;
+    }
+    #heart {
+      font-size: 100px; color: red; cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    #heart.broken {
+      color: grey; transform: scale(0.7) rotate(20deg);
+    }
+    #messageBox {
+      display: none; margin-top: 20px;
+    }
+    #forgiveBtn {
+      margin-top: 20px; padding: 10px 20px;
+      font-size: 16px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div id="heart">💔</div>
+    <div id="messageBox">
+      <textarea id="msg" rows="4" cols="30" placeholder="มึง กูอยากขอโทดจริงๆ สำหรับทุกอย่างที่กูเคยทำลงไปนะ กูรู้ว่ากูพลาด กูทำให้มึงเสียใจเยอะมาก ☹️ ตอนนั้นกูเอาเเต่ใจมากไป ไม่เข้าใจอะไรมึงเลย คิดแค่ตัวเอง แต่ตอนนี้กูรู้แล้วว่าที่ผ่านมากูทำมึงเสียใต กูเลยพยายามแก้ไขตัวเองทุกอย่างจริงๆ กูปรับหมดแล้ว นิสัยแย่ๆ เดิมๆ ที่ทำมึงเสียใจอะ กูเลิกให้หมดเเล้ว แต่กูอยากให้มึงรู้แค่ว่า กูพร้อมจะดีกับมึงตลอดนะ กูยังแคร์ มึงอยู่ตลอดนะปีใหม่ 🥺วันนั้นที่กูบอกเลิกมึง กูขอโทดจริงๆ กูคิดน้อยเกินไป กูสำนึกเเล้วจริงๆ กูเเอบมองมึงตลอดเลยน้า ถ้าให้พูดตรงๆ อือ กูก็เเอบ ถามเพื่อนมึงเกี่ยวกะมึง หลายๆครั้งด้วย ขอโทดนะ ที่เป็นเซฟโซนให้มึงไม่ได้ในตอนนั้น คือถ้ายังมีโอกาสอะ กูอยากให้มึงกลับมาอยู่กับกูมากๆเลย กูจะไม่ทำให้มึงเสียใจเลย กูรู้สึกผิดในหลายๆเรื่องเเล้ว กูขอโทดจริงๆ กูรักมึงนะปีใหม่"></textarea><br>
+      <button id="forgiveBtn">ให้อภัยซะ</button>
+    </div>
+    <div id="finalMsg" style="margin-top:30px; display:none; font-size:20px; color:#333;"></div>
+  </div>
+
+  <script>
+    const heart = document.getElementById('heart');
+    const messageBox = document.getElementById('messageBox');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const finalMsg = document.getElementById('finalMsg');
+
+    heart.addEventListener('click', () => {
+      heart.classList.add('broken');
+      messageBox.style.display = 'block';
+    });
+
+    forgiveBtn.addEventListener('click', () => {
+      const text = document.getElementById('msg').value;
+      if (text.trim() === '') {
+        alert('กลับมาน้าาาา');
+        return;
+      }
+      heart.textContent = '💖';
+      heart.classList.remove('broken');
+      messageBox.style.display = 'none';
+      finalMsg.textContent = text;
+      finalMsg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
